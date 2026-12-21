@@ -163,7 +163,9 @@
                </div>`
             : "";
           const noteHtml = p.note
-            ? `<p class="pub-note"><i class="bi bi-award" aria-hidden="true"></i>${p.note}</p>`
+            ? p.noteUrl
+              ? `<p class="pub-note-wrap"><a class="pub-note pub-note--link" href="${p.noteUrl}" target="_blank" rel="noopener"><i class="bi bi-award" aria-hidden="true"></i>${p.note}</a></p>`
+              : `<p class="pub-note"><i class="bi bi-award" aria-hidden="true"></i>${p.note}</p>`
             : "";
 
           return `<article class="pub-item">
@@ -201,27 +203,30 @@
   const themeLabel = document.getElementById("theme-label");
   const root = document.documentElement;
 
-  function applyTheme(isDark) {
+  function syncThemeButton(isDark) {
     if (isDark) {
-      root.setAttribute("data-theme", "dark");
       if (themeIcon) themeIcon.className = "bi bi-moon-fill ti-icon";
       if (themeLabel) themeLabel.textContent = "Light Mode";
       if (themeToggle) themeToggle.setAttribute("aria-pressed", "true");
     } else {
-      root.removeAttribute("data-theme");
       if (themeIcon) themeIcon.className = "bi bi-sun-fill ti-icon";
       if (themeLabel) themeLabel.textContent = "Dark Mode";
       if (themeToggle) themeToggle.setAttribute("aria-pressed", "false");
     }
+  }
+
+  function applyTheme(isDark) {
+    if (isDark) {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    syncThemeButton(isDark);
     localStorage.setItem("theme", isDark ? "dark" : "light");
   }
 
   // Sync button state with theme already applied by inline head script
-  if (root.getAttribute("data-theme") === "dark") {
-    if (themeIcon) themeIcon.className = "bi bi-moon-fill ti-icon";
-    if (themeLabel) themeLabel.textContent = "Light Mode";
-    if (themeToggle) themeToggle.setAttribute("aria-pressed", "true");
-  }
+  syncThemeButton(root.getAttribute("data-theme") === "dark");
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {

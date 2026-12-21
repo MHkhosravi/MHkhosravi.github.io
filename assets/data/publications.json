@@ -18,6 +18,25 @@
     "url": "https://doi.org/10.1785/0120250267"
   },
   {
+    "title": "Deep-Learning-Assisted Moment-Tensor and Stress Inversion of Hydraulic-Fracturing-Induced Events in the ToC2ME Dataset",
+    "authors": ["Khosravi, M.H.", "Goodfellow, S.", "Grasselli, G.", "Liu, Q."],
+    "venue": "AGU Fall Meeting 2026",
+    "type": "conference",
+    "year": 2026,
+    "doi": null,
+    "url": "https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2076714",
+    "linkLabel": "View abstract"
+  },
+  {
+    "title": "The Rocks of the Benjamin River Gravity High: A Petrophysical Fingerprint from Drill-Core Density and Magnetic Susceptibility",
+    "authors": ["Khosravi, M.H.", "Bonner, L.", "Graham, Z.", "Mahmood, E.", "Dahn, D.", "Bustard, A.", "Santimano, T.", "Milkereit, B."],
+    "venue": "Exploration, Mining and Petroleum New Brunswick (EMP 2026)",
+    "type": "conference",
+    "year": 2026,
+    "doi": null,
+    "url": null
+  },
+  {
     "title": "Building High-Precision Microseismic Training Sets Using Automated Multi-Model Consensus Labeling: Application to PhaseNet and EQTransformer",
     "authors": ["Khosravi, M.H.", "Liu, Q.", "Grasselli, G."],
     "venue": "GeoConvention 2026",
@@ -25,7 +44,9 @@
     "year": 2026,
     "doi": null,
     "url": "https://geoconvention.com/wp-content/uploads/abstracts/2026/127623-enhancing-microseismic-monitoring-fine-t.pdf",
-    "linkLabel": "View abstract"
+    "linkLabel": "View abstract",
+    "note": "Best Student Poster, Honorable Mention, GeoConvention 2026",
+    "noteUrl": "https://geoconvention.com/2026-award-recipients/"
   },
   {
     "title": "Improving Microseismic Event Detection, Phase Picking, and Moment Tensor Inversion Using a Fine-Tuned PhaseNet Model",
@@ -46,7 +67,8 @@
     "doi": null,
     "url": "https://geoconvention.com/wp-content/uploads/abstracts/2025/114658-automatic-phase-picking-of-microseismic.pdf",
     "linkLabel": "View abstract",
-    "note": "Best Student Poster Award, GeoConvention 2025"
+    "note": "Best Student Poster Award, GeoConvention 2025",
+    "noteUrl": "https://geoconvention.com/2025-award-recipients/"
   },
   {
     "title": "Decarbonizing remote communities in Canada: A Case Study of Tu Deh-Kah geothermal project, Fort Nelson, BC",

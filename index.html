@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
@@ -32,7 +32,11 @@
   <script>
     (function () {
       var t = localStorage.getItem('theme');
-      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (t === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
 </head>
@@ -75,14 +79,15 @@
         <li><a href="#research"><i class="bi bi-activity navicon"></i>Research</a></li>
         <li><a href="#projects"><i class="bi bi-layers navicon"></i>Projects</a></li>
         <li><a href="#outputs"><i class="bi bi-journal-richtext navicon"></i>Outputs</a></li>
+        <li><a href="#awards"><i class="bi bi-award navicon"></i>Awards</a></li>
         <li><a href="#skills"><i class="bi bi-tools navicon"></i>Skills</a></li>
         <li><a href="#contact"><i class="bi bi-envelope navicon"></i>Contact</a></li>
       </ul>
     </nav>
 
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-      <i class="bi bi-sun-fill ti-icon" id="theme-icon" aria-hidden="true"></i>
-      <span class="ti-label" id="theme-label">Dark Mode</span>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" aria-pressed="true">
+      <i class="bi bi-moon-fill ti-icon" id="theme-icon" aria-hidden="true"></i>
+      <span class="ti-label" id="theme-label">Light Mode</span>
       <span class="ti-track" aria-hidden="true"><span class="ti-thumb"></span></span>
     </button>
   </header>
@@ -227,26 +232,44 @@
         </div>
 
         <div class="row gy-4">
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="80">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80">
             <article class="project-card">
-              <div class="project-icon"><i class="bi bi-diagram-3"></i></div>
+              <div class="project-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></div>
               <h3>AI-Based Microseismic Monitoring Workflow</h3>
-              <p>An end-to-end workflow for seismic event detection, phase picking, association, and localization using
-                deep-learning models and seismological processing tools.</p>
+              <p>An end-to-end workflow covering seismic event detection, phase picking, phase association, event
+                location, relocation, magnitude estimation, and moment tensor inversion.</p>
               <div class="tag-list">
-                <span>PhaseNet</span><span>EQTransformer</span><span>SeisBench</span><span>REAL</span><span>NonLinLoc</span><span>ObsPy</span><span>Python</span>
+                <span>Event Detection</span><span>Phase Picking</span><span>Phase Association</span><span>Event Location</span><span>Relocation</span><span>Magnitude Estimation</span><span>Moment Tensor Inversion</span>
               </div>
             </article>
           </div>
 
-          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="160">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="140">
             <article class="project-card">
-              <div class="project-icon"><i class="bi bi-soundwave"></i></div>
+              <div class="project-icon"><i class="bi bi-soundwave" aria-hidden="true"></i></div>
               <h3>Deep Learning for Phase Picking</h3>
               <p>Application and adaptation of deep-learning models for automatic P- and S-wave arrival picking in local
                 microseismic datasets.</p>
               <div class="tag-list">
                 <span>Deep Learning</span><span>Phase Picking</span><span>Microseismic Data</span><span>Time Series</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <article class="project-card">
+              <div class="project-icon"><i class="bi bi-thermometer-sun" aria-hidden="true"></i></div>
+              <h3>Geothermal Heating &amp; Cooling Design</h3>
+              <p>Python workflow for validating, simulating, and comparing 1- to 3-doublet geothermal district heating
+                (100 &deg;C) and cooling (20 &deg;C) systems across annual daily energy balance, cost, and Monte Carlo
+                uncertainty. Placed 2nd solo (Team GeoAgent) in the 2026 SPE Europe Energy GeoHackathon.</p>
+              <div class="tag-list">
+                <span>Python</span><span>Geothermal</span><span>GEMINI Digital Twin</span><span>Monte Carlo</span><span>Energy Modeling</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/MHkhosravi/geothermal-heating-cooling-design" target="_blank" rel="noopener">
+                  <i class="bi bi-github" aria-hidden="true"></i> View code on GitHub
+                </a>
               </div>
             </article>
           </div>
@@ -291,7 +314,85 @@
       </div>
     </section>
 
-    <section id="skills" class="skills section">
+    <section id="awards" class="awards section">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <span>Recognition</span>
+          <h2>Awards</h2>
+          <p>Conference and competition recognitions across microseismic monitoring, deep learning, and geothermal energy systems.</p>
+        </div>
+
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="80">
+            <article class="award-card">
+              <div class="award-header">
+                <span class="award-icon" aria-hidden="true"><i class="bi bi-trophy"></i></span>
+                <div class="award-meta">
+                  <span class="award-badge">SPE Europe</span>
+                  <span class="award-year">2026</span>
+                </div>
+              </div>
+              <h3>2nd Place, SPE Europe Energy GeoHackathon</h3>
+              <p class="award-work">Geothermal District Heating and Cooling Plant Design &amp; Optimization (Solo Entry, Team GeoAgent)</p>
+              <p class="award-authors">Organized by SPE Data Science and Engineering Analytics Technical Section</p>
+              <div class="award-links">
+                <a class="award-link-primary" href="https://github.com/MHkhosravi/geothermal-heating-cooling-design" target="_blank" rel="noopener">
+                  <i class="bi bi-github" aria-hidden="true"></i> GitHub repository
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="140">
+            <article class="award-card">
+              <div class="award-header">
+                <span class="award-icon" aria-hidden="true"><i class="bi bi-award"></i></span>
+                <div class="award-meta">
+                  <span class="award-badge">GeoConvention</span>
+                  <span class="award-year">2026</span>
+                </div>
+              </div>
+              <h3>Best Student Poster, Honorable Mention</h3>
+              <p class="award-work">Building High-Precision Microseismic Training Sets Using Automated Multi-Model Consensus Labeling: Application to PhaseNet and EQTransformer</p>
+              <p class="award-authors"><strong>Mohammad Hossein Khosravi</strong>, Qinya Liu, Giovanni Grasselli</p>
+              <div class="award-links">
+                <a class="award-link-primary" href="https://geoconvention.com/2026-award-recipients/" target="_blank" rel="noopener">
+                  <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Award page
+                </a>
+                <a class="award-link-secondary" href="https://geoconvention.com/wp-content/uploads/abstracts/2026/127623-enhancing-microseismic-monitoring-fine-t.pdf" target="_blank" rel="noopener">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Abstract
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <article class="award-card">
+              <div class="award-header">
+                <span class="award-icon" aria-hidden="true"><i class="bi bi-trophy"></i></span>
+                <div class="award-meta">
+                  <span class="award-badge">GeoConvention</span>
+                  <span class="award-year">2025</span>
+                </div>
+              </div>
+              <h3>Best Student Poster Award</h3>
+              <p class="award-work">Automatic Phase Picking of Microseismic Data based on PhaseNet: A Case Study of the TOC2ME Dataset</p>
+              <p class="award-authors"><strong>Mohammad Hossein Khosravi</strong>, Qinya Liu, Giovanni Grasselli</p>
+              <div class="award-links">
+                <a class="award-link-primary" href="https://geoconvention.com/2025-award-recipients/" target="_blank" rel="noopener">
+                  <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Award page
+                </a>
+                <a class="award-link-secondary" href="https://geoconvention.com/wp-content/uploads/abstracts/2025/114658-automatic-phase-picking-of-microseismic.pdf" target="_blank" rel="noopener">
+                  <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Abstract
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills section light-section">
       <div class="container">
         <div class="section-title" data-aos="fade-up">
           <span>Skills</span>
@@ -302,35 +403,28 @@
         <div class="row gy-4">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="80">
             <div class="skill-card">
-              <h3><i class="bi bi-code-slash"></i> Programming and Data Science</h3>
-              <div class="tag-list"><span>Python</span><span>MATLAB</span><span>Bash</span><span>NumPy</span><span>Pandas</span><span>SciPy</span><span>Matplotlib</span><span>scikit-learn</span></div>
+              <h3><i class="bi bi-code-slash" aria-hidden="true"></i> Programming, Data Science &amp; Machine Learning</h3>
+              <div class="tag-list"><span>Python</span><span>MATLAB</span><span>Bash</span><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>NumPy</span><span>Pandas</span><span>SciPy</span><span>Matplotlib</span><span>Deep Learning</span><span>Model Evaluation</span><span>Time-Series Analysis</span></div>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="120">
             <div class="skill-card">
-              <h3><i class="bi bi-cpu"></i> Machine Learning</h3>
-              <div class="tag-list"><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>Deep Learning</span><span>Model Evaluation</span><span>Time-Series Analysis</span></div>
+              <h3><i class="bi bi-activity" aria-hidden="true"></i> Earthquake Seismology</h3>
+              <div class="tag-list"><span>Event Detection</span><span>Phase Picking</span><span>Phase Association</span><span>Hypocenter Location</span><span>Relative Relocation</span><span>Template Matching</span><span>Magnitude Estimation</span><span>First-Motion Polarity</span><span>Moment Tensor Inversion</span><span>Stress Inversion</span></div>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="160">
             <div class="skill-card">
-              <h3><i class="bi bi-activity"></i> Seismology</h3>
-              <div class="tag-list"><span>ObsPy</span><span>SeisBench</span><span>segyio</span><span>NonLinLoc</span><span>Template Matching</span></div>
+              <h3><i class="bi bi-layers" aria-hidden="true"></i> Quantitative Seismic Data Interpretation (QI) and Rock Physics</h3>
+              <div class="tag-list"><span>Rock Physics</span><span>Seismic Inversion</span><span>AVO Analysis</span><span>segyio</span><span>Petrel</span><span>Hampson-Russell</span><span>RokDoc</span></div>
             </div>
           </div>
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="skill-card">
-              <h3><i class="bi bi-layers"></i> Geophysics and Rock Physics</h3>
-              <div class="tag-list"><span>Rock Physics</span><span>Seismic Inversion</span><span>AVO Analysis</span><span>Petrel</span><span>Hampson-Russell</span><span>RokDoc</span></div>
-            </div>
-          </div>
-
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="240">
-            <div class="skill-card">
-              <h3><i class="bi bi-server"></i> HPC and Tools</h3>
+              <h3><i class="bi bi-server" aria-hidden="true"></i> HPC and Tools</h3>
               <div class="tag-list"><span>Linux</span><span>Git</span><span>GitHub</span><span>SLURM</span><span>Singularity</span><span>Compute Canada</span></div>
             </div>
           </div>
@@ -391,9 +485,11 @@
   <script type="application/json" id="pub-data">[
     {"title":"Machine Learning–Based Automatic Microseismic Event Detection During the 17 August 2015 Mw 4.6 Induced Earthquake Sequence in Northern Montney, British Columbia, Canada","authors":["Khosravi, M.H.","Korolev, A.","Ding, L.","de Boer, T.","Yang, G.","Kravchinsky, E.","Lui, S.K.Y.","Grasselli, G.","Liu, Q."],"venue":"Bulletin of the Seismological Society of America","type":"journal","year":2026,"doi":"10.1785/0120250263","url":"https://doi.org/10.1785/0120250263"},
     {"title":"Full Moment Tensor Inversions of Microseismic Events Revealing Fault Activation of the 17 August 2015 Earthquake in the Northern Montney Formation, British Columbia, Canada","authors":["Ding, L.","de Boer, T.","Khosravi, M.H.","Yang, G.","Kravchinsky, E.","Lui, S.K.Y.","Grasselli, G.","Liu, Q."],"venue":"Bulletin of the Seismological Society of America","type":"journal","year":2026,"doi":"10.1785/0120250267","url":"https://doi.org/10.1785/0120250267"},
-    {"title":"Building High-Precision Microseismic Training Sets Using Automated Multi-Model Consensus Labeling: Application to PhaseNet and EQTransformer","authors":["Khosravi, M.H.","Liu, Q.","Grasselli, G."],"venue":"GeoConvention 2026","type":"conference","year":2026,"doi":null,"url":"https://geoconvention.com/wp-content/uploads/abstracts/2026/127623-enhancing-microseismic-monitoring-fine-t.pdf","linkLabel":"View abstract"},
+    {"title":"Deep-Learning-Assisted Moment-Tensor and Stress Inversion of Hydraulic-Fracturing-Induced Events in the ToC2ME Dataset","authors":["Khosravi, M.H.","Goodfellow, S.","Grasselli, G.","Liu, Q."],"venue":"AGU Fall Meeting 2026","type":"conference","year":2026,"doi":null,"url":"https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2076714","linkLabel":"View abstract"},
+    {"title":"The Rocks of the Benjamin River Gravity High: A Petrophysical Fingerprint from Drill-Core Density and Magnetic Susceptibility","authors":["Khosravi, M.H.","Bonner, L.","Graham, Z.","Mahmood, E.","Dahn, D.","Bustard, A.","Santimano, T.","Milkereit, B."],"venue":"Exploration, Mining and Petroleum New Brunswick (EMP 2026)","type":"conference","year":2026,"doi":null,"url":null},
+    {"title":"Building High-Precision Microseismic Training Sets Using Automated Multi-Model Consensus Labeling: Application to PhaseNet and EQTransformer","authors":["Khosravi, M.H.","Liu, Q.","Grasselli, G."],"venue":"GeoConvention 2026","type":"conference","year":2026,"doi":null,"url":"https://geoconvention.com/wp-content/uploads/abstracts/2026/127623-enhancing-microseismic-monitoring-fine-t.pdf","linkLabel":"View abstract","note":"Best Student Poster, Honorable Mention, GeoConvention 2026","noteUrl":"https://geoconvention.com/2026-award-recipients/"},
     {"title":"Improving Microseismic Event Detection, Phase Picking, and Moment Tensor Inversion Using a Fine-Tuned PhaseNet Model","authors":["Khosravi, M.H.","Liu, Q.","Grasselli, G."],"venue":"AGU Fall Meeting 2025","type":"conference","year":2025,"doi":null,"url":"https://agu.confex.com/agu/agu25/meetingapp.cgi/Paper/1894038","linkLabel":"View abstract"},
-    {"title":"Automatic Phase Picking of Microseismic Data based on PhaseNet: A Case Study of the TOC2ME Dataset","authors":["Khosravi, M.H.","Liu, Q.","Grasselli, G."],"venue":"GeoConvention 2025","type":"conference","year":2025,"doi":null,"url":"https://geoconvention.com/wp-content/uploads/abstracts/2025/114658-automatic-phase-picking-of-microseismic.pdf","linkLabel":"View abstract","note":"Best Student Poster Award, GeoConvention 2025"},
+    {"title":"Automatic Phase Picking of Microseismic Data based on PhaseNet: A Case Study of the TOC2ME Dataset","authors":["Khosravi, M.H.","Liu, Q.","Grasselli, G."],"venue":"GeoConvention 2025","type":"conference","year":2025,"doi":null,"url":"https://geoconvention.com/wp-content/uploads/abstracts/2025/114658-automatic-phase-picking-of-microseismic.pdf","linkLabel":"View abstract","note":"Best Student Poster Award, GeoConvention 2025","noteUrl":"https://geoconvention.com/2025-award-recipients/"},
     {"title":"Decarbonizing remote communities in Canada: A Case Study of Tu Deh-Kah geothermal project, Fort Nelson, BC","authors":["Abdallah, A.","Komaromi, L.","Khosravi, M.H.","Sedghizadeh, M."],"venue":"GeoConvention 2024","type":"conference","year":2024,"doi":null,"url":"https://geoconvention.com/wp-content/uploads/abstracts/2024/102710-decarbonizing-remote-communities-in-canada_-a-case.pdf","linkLabel":"View abstract"},
     {"title":"Effects of diagenetic processes on the velocity evolution in carbonate reservoirs","authors":["Khosravi, M.H.","Emami Niri, M.","Saberi, M.R."],"venue":"Geomechanics and Geophysics for Geo-Energy and Geo-Resources","type":"journal","year":2023,"doi":"10.1007/s40948-023-00683-4","url":"https://doi.org/10.1007/s40948-023-00683-4"},
     {"title":"Physico-chemo-mechanical impact of sc-CO₂ on shale formations: The Bakken","authors":["Khosravi, M.H.","Kheirollahi, M.","Liu, B.","Gentzis, T.","Liu, K.","Morta, H.B.","Ostadhassan, M."],"venue":"Journal of Natural Gas Science and Engineering","type":"journal","year":2023,"doi":"10.1016/j.jgsce.2023.204945","url":"https://doi.org/10.1016/j.jgsce.2023.204945"},
